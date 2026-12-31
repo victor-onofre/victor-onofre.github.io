@@ -3,140 +3,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Decoded Quantum Interferometry (DQI) Reading List</title>
+    <title>Decoded Quantum Interferometry (DQI) Timeline</title>
     <!-- Notice the ../ in the href below! It tells the browser to look OUTSIDE the posts folder for the CSS file -->
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
     <header>
-        <h1>Decoded Quantum Interferometry (DQI) Reading List</h1>
-        <p>Date: 06/01/2026</p>
+        <h1>Decoded Quantum Interferometry (DQI) Timeline</h1>
+        <p>Date: 06/01/2026 · Updated: 12/31/2026</p>
     </header>
 
     <main>
         <!-- A button to go back to the main blog page -->
         <p><a href="../blog.html">⬅️ Back to all posts</a></p>
-<section>
-    <div class="paper-entry">
-        <h3>1. Optimization by Decoded Quantum Interferometry</h3>
-        <ul>
-            <li><li><strong>Paper:</strong> <a href="https://www.nature.com/articles/s41586-025-09527-5" target="_blank" class="plain-link">here</a></li></li>
-            <li>Original paper on DQI.</li>
-            <li>Solves max-k-XORSAT with extension on max-LINSAT using LDPC codes.</li>
-            <li>Quantum advantage claim on the Optimal Polynomial Intersection (OPI) problem using Reed-Solomon codes.</li>
-            <li>Analytic bounds for each problem.</li>
-        </ul>
-    </div>
 
-    <div class="paper-entry">
-        <h3>2. Algebraic Geometry Codes and Decoded Quantum Interferometry</h3>
-        <ul>
-            <li><strong>Paper:</strong> <a href="https://arxiv.org/abs/2510.06603" target="_blank" class="plain-link">here</a></li></li>
-            <li>Extension to Hermitian codes for OPI problem.</li>
-            <li>Represents a fundamental advantage for quantum implementations: while Reed-Solomon codes require log<sub>2</sub>(n) qubits per field element for block length n, Hermitian codes achieve the same block length using only (2/3)log<sub>2</sub>(n) qubits per element.</li>
-            <li>This decrease in quantum resource requirements becomes increasingly significant as problem sizes grow.</li>
-        </ul>
-    </div>
+        <section class="dqi-tl">
+            <p><span id="count"></span> papers on and around DQI on a time axis, each placed at its arXiv v1
+            submission date. Quiet stretches are collapsed into dotted breaks so the pace is visible: the origin paper and
+            a first follow-up in 2024, a steady 2025, then a burst — nine papers in nine days — followed by AI-agent
+            compilation of DQI's decoder and a December wave probing finite-size performance and classical limits.
+            Color marks the research thread.</p>
 
-    <div class="paper-entry">
-        <h3>3. Verifiable Quantum Advantage via Optimized DQI Circuits</h3>
-        <p><em>Resources estimation in the quantum advantage regime.</em></p>
-        <ul>
-            <li><strong>Paper:</strong> <a href="https://arxiv.org/abs/2510.10967" target="_blank" class="plain-link">here</a></li></li>
-            <li>Analysis of OPI over Binary Extension Fields.</li>
-            <li>Reed-Solomon codes possess efficient classical decoders, such as the Berlekamp-Massey decoder or the Extended Euclidean Algorithm (EEA). In the paper they introduce 2 distinct compilation strategies for the EEA, each achieving minimal qubit overhead while being tailored for different algorithmic requirements. These strategies are general and offer substantial improvements for other quantum algorithms utilizing the EEA, such as those in elliptic curve cryptography and DQI with EEA-based decoders for other codes like algebraic geometry codes and RS codes with prime fields.</li>
-            <li>Construct end-to-end reversible quantum circuits for the full RS decoder that integrate our optimized EEA modules. The design is compatible with both the explicit and implicit EEA approaches and fully accounts for the resource costs of the subsequent decoding stages—Chien Search and Forney’s algorithm—when operating on the compact, shared-register data structures produced by our EEA implementations.</li>
-            <li>For estimating physical costs, we assume one large rectangular grid of physical qubits with nearest neighbor connections, a uniform gate error rate of 0.1%, a surface code cycle time of 1 microsecond, and a control system reaction time of 10 microseconds. With these assumptions, the imagined physical layout of the algorithm will consist of a compute region using hot storage and a memory region using cold storage. The compute region will store logical qubits “normally", as distance d surface code patches using 2(d+ 1)<sup>2</sup> physical qubits. The cold storage memory region will store qubits more densely, by using 2D yoked surface codes.</li>
-            <li>To summarize, we estimate that solving a classically intractable instance of the OPI problem using DQI requires ≈ 800k physical qubits and ≈ 1 hour of runtime. This estimate assumes a quantum computer with a surface code cycle time of 1 microsecond, a control system reaction time of 10 microseconds, a square grid of qubits with nearest neighbor connectivity, and a uniform depolarizing noise model with a noise strength of 1 error per 1000 gates.</li>
-            <li>Code here: <a href="https://zenodo.org/records/17301475" target="_blank" class="plain-link">https://zenodo.org/records/17301475</a></li>
-        </ul>
-    </div>
+            <h2>Papers per year</h2>
+            <div class="accel" id="accel"></div>
 
-    <div class="paper-entry">
-        <h3>4. Hamiltonian Decoded Quantum Interferometry (HDQI)</h3>
-        <ul>
-            <li><strong>Paper:</strong> <a href="https://arxiv.org/abs/2510.07913" target="_blank" class="plain-link">here</a></li></li>
-            <li>Generalization of original DQI algorithm.</li>
-            <li>Uses coherent Bell measurements and the symplectic representation of the Pauli group to reduce Gibbs sampling and Hamiltonian optimization to classical decoding and quantum state preparation.</li>
-            <li>Applications:
-                <ul>
-                    <li>Naturally solves a quantum optimization problem, where the objective function corresponds to the energy of H.</li>
-                    <li>HDQI efficiently prepares Gibbs states up to an inverse temperature that scales linearly with the number of efficiently decodable errors on the symplectic code of H. HDQI thus presents a new approach for Gibbs sampling, by mapping this problem to a decoding task.</li>
-                </ul>
-            </li>
-        </ul>
-    </div>
+            <h2>Timeline</h2>
+            <div class="legend" id="legend"></div>
+            <div class="tl" id="tl"></div>
+            <noscript><p>This timeline is drawn with JavaScript — please enable it to see the papers.</p></noscript>
 
-    <div class="paper-entry">
-        <h3>5. On the Complexity of Decoded Quantum Interferometry</h3>
-        <ul>
-            <li>DQI is hard to classically simulate, and that the hardness comes from locating an exponentially large hidden subset. This type of hardness is shared by Shor’s algorithm, but the hidden subset here has no apparent group structure.</li>
-        </ul>
-    </div>
+            <p class="foot">Dates are each paper's arXiv v1 submission; the Nature entry marks peer-review publication of
+            the origin work and is not counted as a separate paper.</p>
+        </section>
+    </main>
 
-    <div class="paper-entry">
-        <h3>6. Decoded Quantum Interferometry Requires Structure</h3>
-        <ul>
-            <li>Prove that if the decoding step of DQI corrects up to the efficient decoding threshold for LDPC codes, then DQI is obstructed by a topological feature of the near-optimal space of solutions known as the overlap gap property (OGP) for the MAX-k-XOR-SAT.</li>
-        </ul>
-        <div class="victor-comment">
-            <strong>Victor Comment:</strong> Nice use of OGP from classical optimization.
-        </div>
-    </div>
+<script>
+// chronological; date = arXiv v1 submission date. Nature = peer-review milestone of the origin work.
+// Optional per-entry field: links:[["label","url"], ...] for extra links (journal page, code).
+const C={core:"--c-core",a:"--c-a",b:"--c-b",c:"--c-c",d:"--c-d",e:"--c-e",f:"--c-f",g:"--c-g"};
+const events=[
+ {ym:"2024-08", day:"13 Aug 2024", thread:"Foundation", accent:C.core,
+  t:"Optimization by Decoded Quantum Interferometry", tag:"Jordan et al. · Google · arXiv 2408.08292",
+  s:"The origin: the quantum Fourier transform reduces optimization to classical decoding, beating the best known classical approximation ratio for optimal polynomial fits."},
 
-    <div class="paper-entry">
-        <h3>7. No Quantum Advantage in Decoded Quantum Interferometry for MaxCut</h3>
-        <ul>
-            <li>Show that the instances of MaxCut on which DQI attains a nontrivial asymptotic approximation guarantee are solvable exactly in classical polynomial time.</li>
-        </ul>
-        <div class="victor-comment">
-            <strong>Victor Comment:</strong> The results are in line with the original paper. MaxCut is an special case of MAX-k-XOR-SAT.
-        </div>
-    </div>
+ {ym:"2024-11", day:"19 Nov 2024", thread:"OPI advantage", accent:C.b,
+  t:"Quantum Advantage from Soft Decoders", tag:"Chailloux & Tillich · arXiv 2411.12553",
+  s:"Soft decoders give strong improvements for some instantiations of OPI — most notably the ISIS∞ problem (from lattice-based cryptography) on Reed–Solomon codes — and other OPI constraints are studied too."},
 
-    <div class="paper-entry">
-        <h3>8. Towards solving industrial integer linear programs with Decoded Quantum Interferometry</h3>
-        <ul>
-            <li>Apply DQI to an industrial optimization problem in the automotive industry: the vehicle option-package pricing problem.</li>
-            <li>Developing a detailed quantum circuit implementation for belief propagation, a heuristic algorithm for decoding LDPC codes. Simple resource estimation.</li>
-            <li> Github repository :<a href=https://bcg-x-official.github.io/dqi/ ", class="plain-link"> here</a>.</a>  </li>
-        </ul>
-        <div class="victor-comment">
-            <strong>Victor Comment:</strong> Nice educational resource as a Proof of Concept.
-        </div>
-    </div>
+ {ym:"2025-04", day:"21 Apr 2025", thread:"Adjacent", accent:C.g,
+  t:"(Sub)Exponential Quantum Speedup for Optimization", tag:"arXiv 2504.14841",
+  s:"Related, not DQI: provable (sub)exponential speed-ups from plain adiabatic / Hamiltonian-descent algorithms built from an oracle separation."},
+ {ym:"2025-04", day:"25 Apr 2025", thread:"Implementation", accent:C.d,
+  t:"Quantum Circuit Design for Decoded Quantum Interferometry", tag:"Keio · arXiv 2504.18334",
+  s:"First explicit circuits for every DQI step over GF(2), with decoding by reversible Gauss–Jordan elimination; validated to 30 qubits."},
 
-    <div class="paper-entry">
-        <h3>9. Quantum Circuit Design for Decoded Quantum Interferometry</h3>
-        <ul>
-            <li>Concrete quantum circuit implementation of DQI, with a focus on the decoding subroutine.</li>
-        </ul>
-        <div class="victor-comment">
-            <strong>Victor Comment:</strong> Nice education resource. It was the first paper building the circuit.
-        </div>
-    </div>
+ {ym:"2025-08", day:"14 Aug 2025", thread:"Complexity & limits", accent:C.a,
+  t:"Decoded Quantum Interferometry Under Noise", tag:"arXiv 2508.10725",
+  s:"DQI's quality under depolarizing noise is governed by a noise-weighted sparsity parameter of the instance matrix."},
 
-    <div class="paper-entry">
-        <h3>10. Decoded Quantum Interferometry Under Noise</h3>
-        <ul>
-            <li>Rigorous analysis of DQI under noise, focusing on local depolarizing noise.</li>
-        </ul>
-    </div>
+ {ym:"2025-09", day:"10 Sep 2025", thread:"Implementation", accent:C.d,
+  t:"Towards Solving Industrial Integer Linear Programs with DQI", tag:"BMW / BCG · arXiv 2509.08328", links:[["code","https://bcg-x-official.github.io/dqi/"]],
+  s:"Applies DQI to a real BMW option-package pricing ILP: converts it to max-XORSAT with a quantum-circuit belief-propagation LDPC decoder, benchmarked against Gurobi."},
+ {ym:"2025-09", day:"17 Sep 2025", thread:"Complexity & limits", accent:C.a,
+  t:"On the Complexity of Decoded Quantum Interferometry", tag:"UChicago / IBM · arXiv 2509.14443",
+  s:"DQI is simulable in BPP^NP — ruling out supremacy-style hardness; its real difficulty is finding a hidden exponential subset."},
+ {ym:"2025-09", day:"18 Sep 2025", thread:"Complexity & limits", accent:C.a,
+  t:"Spin Glass Transitions Obstruct Decoded Quantum Interferometry", tag:"Anschuetz, Gamarnik & Lu · arXiv 2509.14509",
+  s:"If DQI's decoding step corrects only up to the efficient decoding threshold for LDPC codes, DQI is obstructed by the overlap gap property (OGP) — a topological feature of the near-optimal solution space of max-k-XORSAT."},
+ {ym:"2025-09", day:"24 Sep 2025", thread:"Complexity & limits", accent:C.a,
+  t:"No Quantum Advantage in Decoded Quantum Interferometry for MaxCut", tag:"Parekh · arXiv 2509.19966",
+  s:"The MaxCut instances on which DQI attains a nontrivial asymptotic approximation guarantee are solvable exactly in classical polynomial time."},
 
-    <div class="paper-entry">
-        <h3>11. Quantum advantage from soft decoders</h3>
-        <ul>
-            <li>Provide strong improvements for some instantiations of the OPI problem. The most notable improvements are for the ISIS∞ problem (originating from lattice-based cryptography) on Reed-Solomon codes but we also study different constraints for OPI.</li>
-        </ul>
-    </div>
+ {ym:"2025-10", day:"8 Oct 2025", thread:"OPI advantage", accent:C.b,
+  t:"Algebraic Geometry Codes and Decoded Quantum Interferometry", tag:"Google / Harvard · arXiv 2510.06603",
+  s:"Extends the OPI advantage from Reed–Solomon to Hermitian (algebraic-geometry) codes — 'HOPI' — using ~1/3 fewer qubits per field element while still beating classical methods."},
+ {ym:"2025-10", day:"9 Oct 2025", thread:"Gibbs / Hamiltonian DQI", accent:C.f,
+  t:"Hamiltonian Decoded Quantum Interferometry (HDQI)", tag:"Google / MIT · arXiv 2510.07913",
+  s:"The defining HDQI paper: reduces Gibbs sampling and Hamiltonian optimization to classical decoding (local H → LDPC); first extension of Regev's reduction to non-abelian groups."},
+ {ym:"2025-10", day:"9 Oct 2025", thread:"New applications", accent:C.e,
+  t:"Optimization of Quadratic Constraints by Decoded Quantum Interferometry", tag:"Cohen Hillel · arXiv 2510.08061",
+  s:"Extends DQI to optimization problems with quadratic constraints — max-QUADSAT."},
+ {ym:"2025-10", day:"13 Oct 2025", thread:"OPI advantage", accent:C.b,
+  t:"Verifiable Quantum Advantage via Optimized DQI Circuits", tag:"Google · arXiv 2510.10967", links:[["code","https://zenodo.org/records/17301475"]],
+  s:"OPI as the first candidate for verifiable advantage: O(2^N) hardness in O(N) gates via optimized Reed–Solomon decoders (~5.7M Toffolis)."},
+ {ym:"2025-10", day:"22 Oct 2025", thread:"Foundation", accent:C.core, milestone:true,
+  t:"Optimization by DQI — published in Nature", tag:"peer-reviewed milestone", links:[["Nature","https://www.nature.com/articles/s41586-025-09527-5"]],
+  s:"The origin work clears peer review, cementing the superpolynomial speed-up and the LDPC-decoding route for sparse problems."},
 
-    <div class="paper-entry">
-        <h3>12. Optimization of Quadratic Constraints by Decoded Quantum Interferometry</h3>
-        <ul>
-            <li>Extend DQI to optimization problems involving quadratic constraints, which we call max QUADSAT.</li>
-        </ul>
-    </div>
-</section>
- </main>
+ {ym:"2026-05", day:"16 May 2026", thread:"Implementation", accent:C.d,
+  t:"From Constraint to Code — DQI-Kit", tag:"arXiv 2605.16955",
+  s:"A software framework that auto-encodes industrial optimization problems into Max-LINSAT and estimates DQI vs classical performance."},
+
+ {ym:"2026-09", day:"28 Sep 2026", thread:"Gibbs / Hamiltonian DQI", accent:C.f,
+  t:"From Simple Sources to Quantum Advantage — Homomorphic Polynomial Transduction", tag:"Copenhagen · arXiv 2609.35101",
+  s:"Recasts DQI/HDQI as state transduction through C*-algebra homomorphisms; relative distance governs fidelity; extends to fermion/qudit/boson."},
+ {ym:"2026-09", day:"30 Sep 2026", thread:"Complexity & limits", accent:C.a,
+  t:"Cycle Codes and Decoded Quantum Interferometry", tag:"JPMorgan et al. · arXiv 2609.40036",
+  s:"Maps 2-variable constraints (MaxCut, Max-k-Cut) to cycle codes; proves NP-hardness yet rules out DQI advantage in these regimes."},
+ {ym:"2026-09", day:"30 Sep 2026", thread:"Gibbs / Hamiltonian DQI", accent:C.f,
+  t:"Gibbs Sampling in the Shattered Phase by DQI", tag:"UCLA / Google / Harvard · arXiv 2609.40345",
+  s:"DQI samples Ising spin-glass measures beyond the shattering / dynamical barrier that blocks Glauber dynamics."},
+
+ {ym:"2026-10", day:"2 Oct 2026", thread:"OPI advantage", accent:C.b,
+  t:"Quantum Algorithms for OPI Variants Beyond Locality & Classical Decodability", tag:"Google / MIT · arXiv 2610.00502",
+  s:"Extends Regev-style reductions to codes with a multiplication property and to histogram-local global constraints."},
+ {ym:"2026-10", day:"2 Oct 2026", thread:"OPI advantage", accent:C.b,
+  t:"A Provable Quantum Advantage for Approximate Optimization via DQI", tag:"FU Berlin · arXiv 2610.02145",
+  s:"Oracle-setting proof using folded-OPI: a strict approximation-ratio gap over any polynomial-time classical algorithm."},
+ {ym:"2026-10", day:"2 Oct 2026", thread:"Streaming", accent:C.c,
+  t:"Exponential Quantum Space Advantage in Random Data Streams", tag:"Stanford · arXiv 2610.03645",
+  s:"Unconditional space advantages for Code Intersection and (via streaming DQI) OPI: O(d log n) qubits vs Ω(n) classical bits."},
+ {ym:"2026-10", day:"3 Oct 2026", thread:"Streaming", accent:C.c,
+  t:"Exponential Quantum Advantages for DQI in the Streaming Setting", tag:"Caltech / USC · arXiv 2610.01902",
+  s:"One-pass polylog-space quantum DQI satisfies 93% of constraints where classical streaming needs poly space to reach even 76%."},
+ {ym:"2026-10", day:"5 Oct 2026", thread:"New applications", accent:C.e,
+  t:"Discovering New Problems for Decoded Quantum Interferometry", tag:"arXiv 2610.06753",
+  s:"Soundness rules + an AI-agent search cap DQI's margin and surface two new candidates: McEliece max-agreement & multiplicative polynomial intersection."},
+ {ym:"2026-10", day:"6 Oct 2026", thread:"Gibbs / Hamiltonian DQI", accent:C.f,
+  t:"Quantum Gibbs State Preparation via Relative Decoding", tag:"arXiv 2610.06667",
+  s:"Relative decoding transfers Gibbs-state preparability from a source to a target Hamiltonian via thermofield-double states."},
+ {ym:"2026-10", day:"15 Oct 2026", thread:"Implementation", accent:C.d,
+  t:"Discovering State-of-the-Art Quantum Circuits with Large Language Models", tag:"Harvard / Anthropic / QuEra · arXiv 2610.22367",
+  s:"LLM-driven evolutionary circuit search with a verifying evaluator: a Berlekamp–Massey Reed–Solomon decoder for OPI-DQI uses 12× fewer Toffolis (4.4×10⁵ T, 1,837 qubits); the HOPI decoder drops 110×."},
+ {ym:"2026-10", day:"16 Oct 2026", thread:"Implementation", accent:C.d,
+  t:"Leveraging Verifiable Structure in Quantum Circuits for Agentic-AI Compilation", tag:"Google · arXiv 2610.23832",
+  s:"Kickmix circuits + Fiat–Shamir fuzz testing let AI agents certify compiled subroutines; seeds a Kaggle competition whose Benchmark II is Reed–Solomon decoding for DQI on OPI."},
+
+ {ym:"2026-11", day:"6 Nov 2026", thread:"Adjacent", accent:C.g,
+  t:"Discovering Formally Verified Quantum Programs with AI", tag:"Google DeepMind / Google Quantum AI · arXiv 2611.09822",
+  s:"Related, not DQI: LLM agent teams write quantum programs with Lean-checked proofs of correctness and cost (arcsin 290×, fusion stopping power 10.9×). A likely route to formally verified DQI decoder costs."},
+ {ym:"2026-11", day:"6 Nov 2026", thread:"Gibbs / Hamiltonian DQI", accent:C.f,
+  t:"Regev's Reduction Reaches Reconstruction", tag:"Google / Harvard / UCLA · arXiv 2611.10283",
+  s:"Regev's reduction + quantum belief propagation (BPQM) Gibbs-samples D-regular max-k-LINSAT down to exactly the tree-reconstruction (dynamical glass) temperature — the conjectured limit of classical local samplers."},
+ {ym:"2026-11", day:"9 Nov 2026", thread:"Complexity & limits", accent:C.a,
+  t:"No Exponential Quantum Advantage for DQI with Local Quantum Decoders", tag:"JPMorgan · arXiv 2611.12718",
+  s:"On random D-regular k-sparse instances (k ≥ 3), no local decoder (e.g. BPQM) succeeds above the tree-reconstruction threshold — where classical local Markov chains are also expected to work — and for Max-k-XORSAT even the optimal decoder stops at the condensation threshold, strictly below the Holevo limit. Efficient nonlocal decoders between the two thresholds are the only route left to advantage on these instances."},
+
+ {ym:"2026-12", day:"2 Dec 2026", thread:"Complexity & limits", accent:C.a,
+  t:"The Computational Reach of Classical Analogues of Hamiltonian DQI", tag:"Technion · arXiv 2612.04667",
+  s:"Classical algorithms under HDQI-like conditions: expectation values, time correlations and bit-string sampling reduce to efficiently computable inner products with approximate pilot states; finds a class of Hamiltonians (via the anticommutation graph) whose pilot state is an MPS of bond dimension ℓ+1 — narrowing where HDQI can have an advantage."},
+ {ym:"2026-12", day:"17 Dec 2026", thread:"New applications", accent:C.e,
+  t:"Low-Weight Codewords as a Shared Resource for DQI and Classical Optimization", tag:"Tel Aviv / Google / Technion · arXiv 2612.29786",
+  s:"Tests DQI with Bossert–Hergert decoding on dense max-XORSAT (BCH test cases), given a list of low-weight codewords: it can beat single-bit-flip simulated annealing but not Prange, and the same codewords used as cluster moves let annealing beat DQI. Adds beam-search BH decoding and decoder-aware DQI polynomials."},
+ {ym:"2026-12", day:"18 Dec 2026", thread:"OPI advantage", accent:C.b,
+  t:"Finite-Size Performance of Decoded Quantum Interferometry", tag:"TUHH / PoliTo · arXiv 2612.31481",
+  s:"Analytical finite-size bounds on DQI's optimal performance (largest eigenvalue of a tridiagonal matrix, via Kravchuk polynomials): convergence to the semicircle law with an m^(-2/3) correction, and a certified gap over Prange on balanced OPI — above 0.1 for all primes p ≥ 83, above 0.15 for p ≥ 1009."},
+ {ym:"2026-12", day:"22 Dec 2026", thread:"Gibbs / Hamiltonian DQI", accent:C.f,
+  t:"DQI Is the Dual of Encoded Hamiltonian Simulation", tag:"Copenhagen · arXiv 2612.37077",
+  s:"The static HPT/DQI transduction is the dual of a dynamical one — exact encoded Hamiltonian simulation in a stabilizer code (generator matrix ↔ parity check, encoding ↔ decoding). Also: fast-forwarding transduction (e.g. the Kitaev spin-orbital model) and BQP-completeness of simulating relation-free Hamiltonians."},
+];
+
+const papers=events.filter(e=>!e.milestone);
+document.getElementById("count").textContent=papers.length;
+
+// ---- per-year acceleration bars (counted from the entries above) ----
+const yearCount={};
+papers.forEach(e=>{const y=e.ym.slice(0,4); yearCount[y]=(yearCount[y]||0)+1;});
+const perYear=Object.entries(yearCount).sort();
+const maxY=Math.max(...perYear.map(p=>p[1]));
+document.getElementById("accel").innerHTML=perYear.map(([y,n])=>`
+  <div class="row"><span class="yr">${y}</span>
+    <span class="track"><span class="fill" style="width:${n/maxY*100}%"></span></span>
+    <span class="val">${n}</span>
+    ${y==="2026"?`<span class="note">9 of them in 9 days</span>`:""}
+  </div>`).join("");
+
+// ---- timeline grouped by month, with dashed gap breaks ----
+const link=(label,url)=>`<a class="plain-link" href="${url}" target="_blank" rel="noopener">${label}</a>`;
+const tagHtml=e=>e.tag.replace(/arXiv (\d{4}\.\d{5})/,(m,id)=>link(m,"https://arxiv.org/abs/"+id))
+  +(e.links||[]).map(([l,u])=>" · "+link(l,u)).join("");
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const monthsOrder=[...new Set(events.map(e=>e.ym))];
+const idx=ym=>{const[y,m]=ym.split("-").map(Number);return y*12+(m-1);};
+const tl=document.getElementById("tl");
+let prev=null;
+monthsOrder.forEach(ym=>{
+  if(prev!==null){
+    const gap=idx(ym)-idx(prev)-1;
+    if(gap>0){
+      const g=document.createElement("div"); g.className="gap";
+      g.innerHTML=`<div class="g-spine"></div><div class="g-label">⋯ ${gap} quiet month${gap>1?"s":""}</div>`;
+      tl.appendChild(g);
+    }
+  }
+  const[y,m]=ym.split("-").map(Number);
+  const block=document.createElement("div"); block.className="month";
+  const cards=events.filter(e=>e.ym===ym).map(e=>`
+    <div class="card ${e.milestone?"milestone":""}" style="--accent:var(${e.accent})">
+      <div class="t">${e.milestone?'<span class="star">★ </span>':""}${e.t}</div>
+      <div class="s">${e.s}</div>
+      <div class="meta">
+        <span class="chip"><span class="d"></span>${e.thread}</span>
+        <span class="day">${e.day}</span><span class="tag">· ${tagHtml(e)}</span>
+      </div>
+    </div>`).join("");
+  block.innerHTML=`
+    <div class="m-date"><div class="mo">${MON[m-1]}</div><div class="yr">${y}</div></div>
+    <div class="m-spine"><div class="dot"></div></div>
+    <div class="m-cards">${cards}</div>`;
+  tl.appendChild(block);
+  prev=ym;
+});
+
+// legend (threads)
+const legendItems=[["Foundation","--c-core"],["OPI advantage","--c-b"],["Streaming","--c-c"],
+  ["Implementation","--c-d"],["Gibbs / Hamiltonian","--c-f"],["New applications","--c-e"],
+  ["Complexity & limits","--c-a"],["Adjacent","--c-g"]];
+document.getElementById("legend").innerHTML=legendItems.map(([n,c])=>
+  `<span class="item"><span class="dot" style="background:var(${c})"></span>${n}</span>`).join("");
+</script>
 </body>
 </html>

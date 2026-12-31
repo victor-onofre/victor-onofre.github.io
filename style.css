@@ -275,6 +275,285 @@ hr {
     font-style: normal;
 }
 
+/* ---- DQI timeline (blog post) ----
+   Lives inside a normal silver <section class="dqi-tl">.
+   Cards reuse the legal-pad look of .paper-entry; the left border
+   colour marks the research thread. */
+.dqi-tl {
+    --c-core: #0000ee; /* Foundation: blue */
+    --c-a: #ff6600;    /* Complexity & limits: orange */
+    --c-b: #008000;    /* OPI advantage: green */
+    --c-c: #009999;    /* Streaming: teal */
+    --c-d: #ff00ff;    /* Implementation: magenta */
+    --c-e: #800080;    /* New applications: purple */
+    --c-f: #cc0000;    /* Gibbs / Hamiltonian DQI: red */
+    --c-g: #666666;    /* Adjacent: grey */
+}
+
+.dqi-tl * {
+    box-sizing: border-box;
+}
+
+.dqi-tl > p:first-child {
+    margin-top: 0;
+}
+
+.dqi-tl h2 {
+    margin-top: 26px;
+}
+
+/* Papers per year: Windows 95 progress bars */
+.dqi-tl .accel .row {
+    display: grid;
+    grid-template-columns: 48px 1fr 30px;
+    align-items: center;
+    gap: 4px 10px;
+    margin: 10px 0;
+}
+
+.dqi-tl .accel .yr {
+    font-weight: bold;
+    color: #000080;
+}
+
+.dqi-tl .accel .track {
+    display: block;
+    height: 24px;
+    padding: 2px;
+    background-color: #ffffff;
+    border: 2px inset #ffffff;
+}
+
+.dqi-tl .accel .fill {
+    display: block;
+    height: 100%;
+    /* chunky blocks, like a 90s installer */
+    background: repeating-linear-gradient(90deg, #000080 0 12px, transparent 12px 14px);
+}
+
+.dqi-tl .accel .val {
+    font-weight: bold;
+}
+
+.dqi-tl .accel .note {
+    grid-column: 2 / -1;
+    font-size: 0.85em;
+    font-style: italic;
+    color: #333333;
+}
+
+/* Thread legend */
+.dqi-tl .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+    margin: 0 0 22px;
+    font-size: 0.9em;
+}
+
+.dqi-tl .legend .item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dqi-tl .legend .dot,
+.dqi-tl .card .chip .d {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #000000;
+}
+
+/* Date column | spine | cards */
+.dqi-tl .tl {
+    display: grid;
+    grid-template-columns: 62px 24px 1fr;
+}
+
+.dqi-tl .month,
+.dqi-tl .gap {
+    display: contents;
+}
+
+.dqi-tl .m-date {
+    grid-column: 1;
+    text-align: right;
+    padding: 0 8px 0 0;
+}
+
+.dqi-tl .m-date .mo {
+    font-family: 'Comic Sans MS', 'Times New Roman', cursive;
+    font-weight: bold;
+    color: #000080;
+    white-space: nowrap;
+}
+
+.dqi-tl .m-date .yr {
+    font-size: 0.8em;
+    color: #333333;
+}
+
+.dqi-tl .m-spine,
+.dqi-tl .gap .g-spine {
+    grid-column: 2;
+    position: relative;
+}
+
+.dqi-tl .m-spine::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    border-left: 3px solid #000080;
+}
+
+/* square beveled marker for each month */
+.dqi-tl .m-spine .dot {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    background-color: #ffcc00;
+    border: 3px outset #ffffff;
+    z-index: 1;
+}
+
+.dqi-tl .m-cards {
+    grid-column: 3;
+    min-width: 0;
+    padding: 0 4px 24px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* quiet months: dotted break, like the rule under an h2 */
+.dqi-tl .gap .g-spine {
+    height: 44px;
+}
+
+.dqi-tl .gap .g-spine::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    border-left: 3px dotted #000080;
+}
+
+.dqi-tl .gap .g-label {
+    grid-column: 3;
+    align-self: center;
+    padding-left: 12px;
+    font-size: 0.85em;
+    font-style: italic;
+    color: #333333;
+}
+
+/* Paper cards */
+.dqi-tl .card {
+    background-color: #ffffcc; /* legal-pad yellow, as .paper-entry */
+    color: #000000;
+    border: 3px ridge #dfdf9f;
+    border-left: 6px solid var(--accent);
+    padding: 10px 14px;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* the Nature publication: sticky-note look, as .victor-comment */
+.dqi-tl .card.milestone {
+    background-color: #ffffaa;
+    border: 2px dashed var(--accent);
+    border-left: 6px solid var(--accent);
+}
+
+.dqi-tl .card .t {
+    font-size: 1.1em;
+    font-weight: bold;
+    line-height: 1.25;
+    color: #000080;
+}
+
+.dqi-tl .card .star {
+    color: #cc0000;
+}
+
+.dqi-tl .card .s {
+    margin-top: 5px;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+.dqi-tl .card .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-top: 8px;
+    font-size: 0.82em;
+    color: #333333;
+}
+
+/* thread badge: a small raised button */
+.dqi-tl .card .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 7px;
+    background-color: #c0c0c0;
+    color: #000000;
+    font-weight: bold;
+    border: 2px outset #ffffff;
+}
+
+.dqi-tl .card .chip .d {
+    width: 9px;
+    height: 9px;
+    background-color: var(--accent);
+}
+
+.dqi-tl .card .day {
+    font-style: italic;
+}
+
+/* keep "arXiv 2408.08292" on one line when the row wraps */
+.dqi-tl .card .tag a {
+    white-space: nowrap;
+}
+
+.dqi-tl .foot {
+    margin: 4px 0 0;
+    font-size: 0.85em;
+    font-style: italic;
+    color: #333333;
+}
+
+@media (max-width: 520px) {
+    section.dqi-tl {
+        padding: 14px 10px;
+    }
+
+    .dqi-tl .tl {
+        grid-template-columns: 40px 24px 1fr;
+    }
+
+    .dqi-tl .m-date {
+        padding-right: 2px;
+    }
+
+    .dqi-tl .m-cards {
+        padding-left: 8px;
+    }
+
+    .dqi-tl .gap .g-label {
+        padding-left: 8px;
+    }
+}
+
 /* ---- Book opinion cards ---- */
 .genre-group {
     margin-top: 32px;
